@@ -11,8 +11,8 @@ export const SITE_URL =
 export const SITE_AVATAR = `${SITE_URL.replace(/\/$/, '')}/favicon.png`;
 
 export const PORTRAIT: { light: string; dark?: string } | undefined = {
-  light: '/portrait-light.webp',
-  dark: '/portrait-dark.webp',
+  light: '/favicon.svg',
+  dark: '',
 };
 
 export const LINKS: { label: string; labelFil?: string; href: string }[] = [
