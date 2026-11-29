@@ -1,6 +1,7 @@
 ---
 import Head, { type Props as HeadProps } from '@/components/Head.astro';
 import Header from '@/components/Header.astro';
+import PixelPulseBackground from '@/components/PixelPulseBackground.astro';
 
 export interface Props {
   title?: string;
@@ -14,6 +15,7 @@ const { title, headProps } = Astro.props;
   <Head {...headProps} />
 
   <body>
+    <PixelPulseBackground />
     <Header {title} />
 
     <main>

@@ -1,0 +1,80 @@
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<style>
+  #bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    color: light-dark(var(--color-klein), #ffffff);
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('bg') as HTMLCanvasElement | null;
+  const ctx = canvas?.getContext('2d');
+
+  if (canvas && ctx) {
+    const PIXEL = 8;
+    const MAX_RADIUS = 180;
+    const DURATION = 700;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pulses: { x: number; y: number; t: number }[] = [];
+    let rafId = 0;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const render = (now: number) => {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.fillStyle = getComputedStyle(canvas).color || '#0a2675';
+
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        const p = pulses[i];
+        const progress = (now - p.t) / DURATION;
+        if (progress >= 1) {
+          pulses.splice(i, 1);
+          continue;
+        }
+
+        const radius = (1 - Math.pow(1 - progress, 3)) * MAX_RADIUS;
+        const band = PIXEL * 3.5;
+        const alpha = (1 - progress) * 0.45;
+        const c0 = Math.floor((p.x - radius - band) / PIXEL);
+        const c1 = Math.ceil((p.x + radius + band) / PIXEL);
+        const r0 = Math.floor((p.y - radius - band) / PIXEL);
+        const r1 = Math.ceil((p.y + radius + band) / PIXEL);
+
+        for (let r = r0; r <= r1; r++) {
+          for (let c = c0; c <= c1; c++) {
+            const bandDist = Math.abs(Math.hypot(c * PIXEL + PIXEL * 0.5 - p.x, r * PIXEL + PIXEL * 0.5 - p.y) - radius);
+            if (bandDist <= band) {
+              const falloff = 1 - bandDist / band;
+              if (Math.random() < falloff * 0.85) {
+                ctx.globalAlpha = alpha * falloff;
+                ctx.fillRect(c * PIXEL, r * PIXEL, PIXEL - 1, PIXEL - 1);
+              }
+            }
+          }
+        }
+      }
+
+      ctx.globalAlpha = 1;
+      rafId = pulses.length ? requestAnimationFrame(render) : 0;
+    };
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointerdown', (e) => {
+      if (reducedMotion.matches) return;
+      pulses.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      if (!rafId) rafId = requestAnimationFrame(render);
+    }, { passive: true });
+  }
+</script>
