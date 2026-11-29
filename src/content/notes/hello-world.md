@@ -1,9 +1,9 @@
 ---
-title: "Markdown Typography & Formatting"
-title_zh: "Markdown 排版与元素参考"
-title_en: "Markdown Typography & Formatting"
-description: "A compact reference showing headings, lists, blockquotes, tables, and footnotes in Duoism."
-pubDate: 2026-10-15T08:00:00Z
+title: "Hello world!"
+title_fil: "Mabuhay!"
+title_en: "Hello world!"
+description: "My first note on my portfolio website."
+pubDate: 2026-11-29T08:00:00Z
 published: true
 ---
 

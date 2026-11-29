@@ -18,7 +18,7 @@ const nextTitle = next ? getNoteBilingualTitle(next, translations) : null;
     <a class='prev' href={`/notes/${prev.id}/`} rel='prev'>
       <span class='arrow' aria-hidden='true'>←</span>{prevTitle ? (
         <>
-          <span data-lang-only='zh'>{prevTitle.zh}</span>
+          <span data-lang-only='fil'>{prevTitle.fil}</span>
           <span data-lang-only='en'>{prevTitle.en}</span>
         </>
       ) : (
@@ -30,7 +30,7 @@ const nextTitle = next ? getNoteBilingualTitle(next, translations) : null;
     <a class='next' href={`/notes/${next.id}/`} rel='next'>
       {nextTitle ? (
         <>
-          <span data-lang-only='zh'>{nextTitle.zh}</span>
+          <span data-lang-only='fil'>{nextTitle.fil}</span>
           <span data-lang-only='en'>{nextTitle.en}</span>
         </>
       ) : (

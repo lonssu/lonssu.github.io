@@ -18,7 +18,7 @@ const notesByYear = Map.groupBy(notes, (note) => note.data.pubDate.getUTCFullYea
               <a href={`/notes/${note.id}/`}>
                 {bilingualTitle ? (
                   <>
-                    <span data-lang-only="zh">{bilingualTitle.zh}</span>
+                    <span data-lang-only="fil">{bilingualTitle.fil}</span>
                     <span data-lang-only="en">{bilingualTitle.en}</span>
                   </>
                 ) : (

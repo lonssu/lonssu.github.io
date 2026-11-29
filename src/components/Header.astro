@@ -16,16 +16,16 @@ const { title } = Astro.props;
     </h1>
   ) : (
     <a class='back' href='/'>
-      <span class='back-arrow' aria-hidden='true'>↩</span><span data-lang-only='zh'>首页</span><span data-lang-only='en'>Index</span>
+      <span class='back-arrow' aria-hidden='true'>↩</span><span data-lang-only='fil'>Index</span><span data-lang-only='en'>Index</span>
     </a>
   )}
   <div class='header-actions'>
-    <button type='button' class='header-toggle theme-toggle' aria-label='切换主题 / Switch theme'>
+    <button type='button' class='header-toggle theme-toggle' aria-label='Palitan ang tema / Switch theme'>
       <span class='opt' data-theme-opt='light'>☀&#xFE0E;</span>
       <span class='opt' data-theme-opt='dark'>☾&#xFE0E;</span>
     </button>
-    <button type='button' class='header-toggle lang-toggle' aria-label='切换语言 / Switch language'>
-      <span class='opt' data-lang-opt='zh'>中</span>
+    <button type='button' class='header-toggle lang-toggle' aria-label='Palitan ang wika / Switch language'>
+      <span class='opt' data-lang-opt='fil'>FIL</span>
       <span class='opt' data-lang-opt='en'>EN</span>
     </button>
   </div>
@@ -138,7 +138,7 @@ const { title } = Astro.props;
 
   :global(:root[data-theme='dark']) .opt[data-theme-opt='light'],
   :global(:root:not([data-theme='dark'])) .opt[data-theme-opt='dark'],
-  :global(:root[data-lang='en']) .opt[data-lang-opt='zh'],
+  :global(:root[data-lang='en']) .opt[data-lang-opt='fil'],
   :global(:root:not([data-lang='en'])) .opt[data-lang-opt='en'] {
     display: none;
   }
@@ -156,8 +156,8 @@ const { title } = Astro.props;
   const themeToggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
   const langToggle = document.querySelector<HTMLButtonElement>('.lang-toggle');
 
-  const getCurrentLang = (): 'zh' | 'en' =>
-    document.documentElement.dataset.lang === 'en' ? 'en' : 'zh';
+  const getCurrentLang = (): 'fil' | 'en' =>
+    document.documentElement.dataset.lang === 'en' ? 'en' : 'fil';
 
   const getCurrentTheme = (): 'light' | 'dark' =>
     document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
@@ -166,7 +166,7 @@ const { title } = Astro.props;
     if (langToggle) {
       langToggle.setAttribute(
         'aria-label',
-        lang === 'en' ? 'Switch to Chinese (current: English)' : '切换为英文（当前：中文）',
+        lang === 'en' ? 'Switch to Filipino (current: English)' : 'Lumipat sa English (kasalukuyan: Filipino)',
       );
     }
     if (themeToggle) {
@@ -198,9 +198,9 @@ const { title } = Astro.props;
   });
 
   langToggle?.addEventListener('click', () => {
-    const next = getCurrentLang() === 'en' ? 'zh' : 'en';
+    const next = getCurrentLang() === 'en' ? 'fil' : 'en';
     document.documentElement.dataset.lang = next;
-    document.documentElement.lang = next === 'en' ? 'en' : 'zh-CN';
+    document.documentElement.lang = next === 'en' ? 'en' : 'fil-PH';
     try {
       localStorage.setItem('lang', next);
     } catch {
@@ -211,7 +211,7 @@ const { title } = Astro.props;
   });
 
   window.addEventListener('langchange', (event) => {
-    const lang = (event as CustomEvent<{ lang?: string }>).detail?.lang === 'en' ? 'en' : 'zh';
+    const lang = (event as CustomEvent<{ lang?: string }>).detail?.lang === 'en' ? 'en' : 'fil';
     syncA11y(lang, getCurrentTheme());
   });
 

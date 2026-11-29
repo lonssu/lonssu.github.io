@@ -3,11 +3,11 @@ import type { MarkdownHeading } from 'astro';
 
 export interface Props {
   headings?: MarkdownHeading[];
-  headingsZh?: MarkdownHeading[];
+  headingsFil?: MarkdownHeading[];
   headingsEn?: MarkdownHeading[];
 }
 
-const { headings = [], headingsZh, headingsEn } = Astro.props;
+const { headings = [], headingsFil, headingsEn } = Astro.props;
 
 const filterTopHeadings = (list: MarkdownHeading[]) => {
   const candidates = list.filter((h) => h.depth >= 2 && h.slug !== 'footnote-label');
@@ -15,29 +15,29 @@ const filterTopHeadings = (list: MarkdownHeading[]) => {
   return candidates.filter((h) => h.depth === minDepth);
 };
 
-const isBilingual = Boolean(headingsZh || headingsEn);
+const isBilingual = Boolean(headingsFil || headingsEn);
 const tocHeadings = filterTopHeadings(headings);
-const tocHeadingsZh = filterTopHeadings(headingsZh ?? headings);
+const tocHeadingsFil = filterTopHeadings(headingsFil ?? headings);
 const tocHeadingsEn = filterTopHeadings(headingsEn ?? headings);
-const showZh = isBilingual && tocHeadingsZh.length >= 2;
+const showFil = isBilingual && tocHeadingsFil.length >= 2;
 const showEn = isBilingual && tocHeadingsEn.length >= 2;
-const showToc = isBilingual ? showZh || showEn : tocHeadings.length >= 2;
-const asideLangOnly = isBilingual && showZh !== showEn ? (showZh ? 'zh' : 'en') : undefined;
+const showToc = isBilingual ? showFil || showEn : tocHeadings.length >= 2;
+const asideLangOnly = isBilingual && showFil !== showEn ? (showFil ? 'fil' : 'en') : undefined;
 ---
 
 {
   showToc && (
     <aside class='toc' aria-label='Table of contents' data-lang-only={asideLangOnly}>
       <h2 class='toc-title'>
-        <span data-lang-only='zh'>目录:</span>
+        <span data-lang-only='fil'>Nilalaman:</span>
         <span data-lang-only='en'>Contents:</span>
       </h2>
       <nav class='toc-nav' aria-label='On this page'>
         {isBilingual ? (
           <>
-            {showZh && (
-              <ul class='toc-list' data-lang-only={showEn ? 'zh' : undefined}>
-                {tocHeadingsZh.map((heading) => (
+            {showFil && (
+              <ul class='toc-list' data-lang-only={showEn ? 'fil' : undefined}>
+                {tocHeadingsFil.map((heading) => (
                   <li>
                     <a href={`#${heading.slug}`}>{heading.text}</a>
                   </li>
@@ -45,7 +45,7 @@ const asideLangOnly = isBilingual && showZh !== showEn ? (showZh ? 'zh' : 'en') 
               </ul>
             )}
             {showEn && (
-              <ul class='toc-list' data-lang-only={showZh ? 'en' : undefined}>
+              <ul class='toc-list' data-lang-only={showFil ? 'en' : undefined}>
                 {tocHeadingsEn.map((heading) => (
                   <li>
                     <a href={`#${heading.slug}`}>{heading.text}</a>

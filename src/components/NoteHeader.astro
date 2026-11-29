@@ -3,23 +3,23 @@ import { formatDate } from '@/lib/date';
 
 export interface Props {
   title: string;
-  titleZh?: string;
+  titleFil?: string;
   titleEn?: string;
   pubDate?: Date;
   updatedDate?: Date;
 }
 
-const { title, titleZh, titleEn, pubDate, updatedDate } = Astro.props;
-const resolvedZh = titleZh ?? title;
+const { title, titleFil, titleEn, pubDate, updatedDate } = Astro.props;
+const resolvedFil = titleFil ?? title;
 const resolvedEn = titleEn ?? title;
-const isBilingualTitle = resolvedZh !== resolvedEn;
+const isBilingualTitle = resolvedFil !== resolvedEn;
 ---
 
 <section>
   <h1>
     {isBilingualTitle ? (
       <>
-        <span data-lang-only='zh'>{resolvedZh}</span>
+        <span data-lang-only='fil'>{resolvedFil}</span>
         <span data-lang-only='en'>{resolvedEn}</span>
       </>
     ) : (
@@ -28,8 +28,8 @@ const isBilingualTitle = resolvedZh !== resolvedEn;
   </h1>
   {pubDate && (
     <span class='meta'>
-      <span data-lang-only='zh'>
-        {formatDate(pubDate, 'zh')}{updatedDate && `（更新于 ${formatDate(updatedDate, 'zh')}）`}
+      <span data-lang-only='fil'>
+        {formatDate(pubDate, 'fil')}{updatedDate && ` (na-update noong ${formatDate(updatedDate, 'fil')})`}
       </span>
       <span data-lang-only='en'>
         {formatDate(pubDate, 'en')}{updatedDate && ` (updated ${formatDate(updatedDate, 'en')})`}

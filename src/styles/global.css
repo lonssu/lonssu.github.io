@@ -145,7 +145,7 @@ hr {
   padding-inline-start: 1.2em;
 }
 
-:root[data-lang='en'] [data-lang-only='zh'],
+:root[data-lang='en'] [data-lang-only='fil'],
 :root:not([data-lang='en']) [data-lang-only='en'] {
   display: none !important;
 }

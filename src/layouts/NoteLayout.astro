@@ -9,11 +9,11 @@ import TableOfContents from '@/components/TableOfContents.astro';
 
 export interface Props {
   frontmatter: CollectionEntry<'notes'>['data'];
-  titleZh?: string;
+  titleFil?: string;
   titleEn?: string;
   image?: string;
   headings?: MarkdownHeading[];
-  headingsZh?: MarkdownHeading[];
+  headingsFil?: MarkdownHeading[];
   headingsEn?: MarkdownHeading[];
   prev?: CollectionEntry<'notes'>;
   next?: CollectionEntry<'notes'>;
@@ -21,21 +21,21 @@ export interface Props {
 
 const {
   frontmatter: { title, description, pubDate, updatedDate },
-  titleZh,
+  titleFil,
   titleEn,
   image,
   headings = [],
-  headingsZh,
+  headingsFil,
   headingsEn,
   prev,
   next,
 } = Astro.props;
 ---
 
-<BaseLayout headProps={{ title, titleZh, titleEn, description, image }}>
-  <NoteHeader {title} {titleZh} {titleEn} {pubDate} {updatedDate} />
+<BaseLayout headProps={{ title, titleFil, titleEn, description, image }}>
+  <NoteHeader {title} {titleFil} {titleEn} {pubDate} {updatedDate} />
 
-  <TableOfContents {headings} {headingsZh} {headingsEn} />
+  <TableOfContents {headings} {headingsFil} {headingsEn} />
 
   <article>
     <slot />

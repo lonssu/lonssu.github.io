@@ -21,27 +21,27 @@ export async function getStaticPaths() {
 const { note, pair, bilingualTitle, prev, next } = Astro.props;
 const ogImage = /[^\x00-\x7F]/.test(note.data.title) ? '/og/index.png' : `/og/${note.id}.png`;
 
-const hasPair = Boolean(pair?.zh && pair?.en);
+const hasPair = Boolean(pair?.fil && pair?.en);
 const renderedMain = hasPair ? null : await render(note);
-const renderedZh = hasPair && pair?.zh ? await render(pair.zh) : null;
+const renderedFil = hasPair && pair?.fil ? await render(pair.fil) : null;
 const renderedEn = hasPair && pair?.en ? await render(pair.en) : null;
 ---
 
 <NoteLayout
   frontmatter={note.data}
-  titleZh={bilingualTitle?.zh}
+  titleFil={bilingualTitle?.fil}
   titleEn={bilingualTitle?.en}
   image={ogImage}
   headings={renderedMain?.headings}
-  headingsZh={renderedZh?.headings}
+  headingsFil={renderedFil?.headings}
   headingsEn={renderedEn?.headings}
   {prev}
   {next}
 >
-  {hasPair && renderedZh && renderedEn ? (
+  {hasPair && renderedFil && renderedEn ? (
     <>
-      <div data-lang-only="zh">
-        <renderedZh.Content />
+      <div data-lang-only="fil">
+        <renderedFil.Content />
       </div>
       <div data-lang-only="en">
         <renderedEn.Content />

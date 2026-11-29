@@ -1,15 +1,15 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-export type NoteLang = 'zh' | 'en';
+export type NoteLang = 'fil' | 'en';
 export type NoteEntry = CollectionEntry<'notes'>;
 export type NoteTranslationPair = Partial<Record<NoteLang, NoteEntry>>;
 export type NoteTranslationsMap = Map<string, NoteTranslationPair>;
 
 function inferNoteLang(note: NoteEntry): NoteLang {
   if (note.data.lang) return note.data.lang;
-  if (/[.-]zh$/.test(note.id)) return 'zh';
+  if (/[.-]fil$/.test(note.id)) return 'fil';
   if (/[.-]en$/.test(note.id)) return 'en';
-  return /[\u4e00-\u9fff]/.test(note.data.title) ? 'zh' : 'en';
+  return 'en';
 }
 
 function resolveCompanionTarget(
@@ -21,7 +21,7 @@ function resolveCompanionTarget(
     return { targetId: translationOf, lang: inferNoteLang(note) };
   }
 
-  const suffixMatch = note.id.match(/^(.*)[.-](zh|en)$/) ?? note.id.match(/^(.+?)(zh|en)$/);
+  const suffixMatch = note.id.match(/^(.*)[.-](fil|en)$/) ?? note.id.match(/^(.+?)(fil|en)$/);
   if (suffixMatch) {
     const [, baseId, suffixLang] = suffixMatch;
     if (baseId && entryMap.has(baseId)) {
@@ -51,7 +51,7 @@ async function getNoteTranslations(): Promise<NoteTranslationsMap> {
 
     const pair = translations.get(mainNote.id) ?? {};
     const mainLang: NoteLang =
-      mainNote.data.lang ?? (companion.lang === 'zh' ? 'en' : 'zh');
+      mainNote.data.lang ?? (companion.lang === 'fil' ? 'en' : 'fil');
     pair[mainLang] ??= mainNote;
     pair[companion.lang] = note;
     translations.set(mainNote.id, pair);
@@ -63,13 +63,13 @@ async function getNoteTranslations(): Promise<NoteTranslationsMap> {
 function getNoteBilingualTitle(
   note: NoteEntry,
   translations?: NoteTranslationsMap,
-): { zh: string; en: string } | null {
+): { fil: string; en: string } | null {
   const pair = translations?.get(note.id);
-  const zh = note.data.title_zh ?? pair?.zh?.data.title ?? (note.data.title_en ? note.data.title : undefined);
-  const en = note.data.title_en ?? pair?.en?.data.title ?? (note.data.title_zh ? note.data.title : undefined);
+  const fil = note.data.title_fil ?? pair?.fil?.data.title ?? (note.data.title_en ? note.data.title : undefined);
+  const en = note.data.title_en ?? pair?.en?.data.title ?? (note.data.title_fil ? note.data.title : undefined);
 
-  if (zh && en && zh !== en) {
-    return { zh, en };
+  if (fil && en && fil !== en) {
+    return { fil, en };
   }
   return null;
 }

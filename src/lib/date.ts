@@ -1,8 +1,8 @@
 const enDateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' });
-const zhDateFormat = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'long' });
+const filDateFormat = new Intl.DateTimeFormat('fil-PH', { dateStyle: 'long' });
 
-function formatDate(date: Date, locale: 'en' | 'zh' = 'en'): string {
-  return (locale === 'zh' ? zhDateFormat : enDateFormat).format(date);
+function formatDate(date: Date, locale: 'en' | 'fil' = 'en'): string {
+  return (locale === 'fil' ? filDateFormat : enDateFormat).format(date);
 }
 
 export { formatDate };
