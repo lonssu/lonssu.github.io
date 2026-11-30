@@ -70,7 +70,7 @@ code ::selection {
 body {
   background: var(--theme-bg);
 
-  font-size: 14px;
+  font-size: 1rem;
   max-width: 60em;
   padding: 7em;
 }
@@ -79,6 +79,7 @@ body {
   body {
     max-width: 100%;
     padding: 3em 1em 1em;
+    font-size: 0.875rem;
   }
 }
 
