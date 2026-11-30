@@ -1,8 +1,64 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="404">
-  <span data-lang-only="fil">Boi, wala kang mahahanap dito...</span>
-  <span data-lang-only="en">Dawg, you can't find anything here...</span>
+  <div class="window">
+    <div class="bar">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="path" id="path">
+        GET
+      </span>
+    </div>
+    <p class="msg">
+      <span data-lang-only="fil">Wala ka talagang makikita dito...</span>
+      <span data-lang-only="en">There's nothing here...</span>
+    </p>
+  </div>
 </BaseLayout>
+
+<style>
+  .window {
+    margin: 2.5rem 0;
+    border: 1px solid var(--theme-sub-text);
+    background: var(--theme-code-block);
+    border-radius: 4px;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.75rem;
+    border-bottom: 1px solid var(--theme-sub-text);
+    font-size: 0.8em;
+    color: var(--theme-sub-text);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--theme-sub-text);
+  }
+
+  .path {
+    margin-left: 0.35rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .msg {
+    margin: 0;
+    padding: 1rem 0.9rem;
+    font-size: 0.95em;
+  }
+</style>
+
+<script>
+  const path = document.getElementById("path");
+  if (path) path.textContent = `GET ${location.pathname}`;
+</script>
